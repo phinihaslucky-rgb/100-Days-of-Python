@@ -46,14 +46,16 @@ def go():
     ans = (quarters * a) + (dimes * b) + (nickles * c) + (pennies * d)
     return ans
 money = 0
-while True:
+is_on = True
+while is_on:
     o = input("what would you like? (espresso/latte/cappuccino):")
 
     if o == "report":
         for i in resources:
             print(f"{i} : {resources[i]}")
         print(f"Money : ${money}")
-
+    elif o == "off":
+        is_on = False
     elif o == "espresso":
         if MENU["espresso"]["ingredients"]["water"] > resources["water"]:
             print("Sorry there is no enough water.")
